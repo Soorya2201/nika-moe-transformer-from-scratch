@@ -15,7 +15,7 @@
 - **Two tokenizers:** a byte-level BPE written from scratch, and the Hugging Face Rust `tokenizers` implementation for comparison.
 - **18 tests that each prove a property,** for example: RoPE attention depends only on relative position, the load-balancing loss matches its closed-form value, KV-cached decoding equals the dense forward pass, and the export-friendly MoE matches eager mode numerically.
 
-**Scope:** 9,033,856 parameters trained on a few kilobytes of original text. This is a systems-understanding project, not a competitive language model; see [Honest scope notes](#honest-scope-notes).
+**Scope:** 9,033,856 parameters trained on a few kilobytes of original text. This is a systems-understanding project, not a competitive language model; see [Limitations](#limitations-and-what-is-not-done-yet).
 
 ```
 tokens -> embed -> [ (RMSNorm -> Attention -> +residual) -> (RMSNorm -> MoE(2 experts) -> +residual) ] x N -> RMSNorm -> unembed -> logits
@@ -39,7 +39,7 @@ tokens -> embed -> [ (RMSNorm -> Attention -> +residual) -> (RMSNorm -> MoE(2 ex
 12. [Results: does the MoE actually specialize?](#results-does-the-moe-actually-specialize)
 13. [Repository layout](#repository-layout)
 14. [Setup and quickstart](#setup-and-quickstart)
-15. [Honest scope notes](#honest-scope-notes)
+15. [Limitations](#limitations-and-what-is-not-done-yet)
 
 ---
 
@@ -252,8 +252,22 @@ pytest tests/ -v
 jupyter notebook notebooks/analysis.ipynb
 ```
 
-## Honest scope notes
+## Limitations and what is not done yet
 
 - The model (~9M parameters), the tokenizer's target vocabulary, and the training corpora are all intentionally toy-scale. This is a from-scratch engineering and systems-understanding exercise, not a competitive language model, and nothing in this README should be read as claiming otherwise.
 - The multi-process distributed training in this repository is real; the multi-node claims it is *not* making are stated explicitly above, not left ambiguous.
 - `data/prose.txt` and `data/code.txt` are original texts written specifically for this project, not scraped from any external source.
+- The expert-specialization numbers come from one 200-step training run; they have not been repeated across seeds.
+
+## Citation
+
+```bibtex
+@software{narayanan2026nika,
+  title  = {nika\_ai: A Mixture-of-Experts Transformer Built from Scratch},
+  author = {Narayanan V, Soorya},
+  year   = {2026},
+  url    = {https://github.com/Soorya2201/nika-moe-transformer-from-scratch}
+}
+```
+
+MIT licensed; see [LICENSE](LICENSE).
